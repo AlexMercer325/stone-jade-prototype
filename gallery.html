@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>太璞 · 展馆</title>
+  <link rel="preload" href="assets/fonts/NotoSerifSC-display.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <script>
+    document.body.dataset.realm = new URLSearchParams(location.search).get("hall") === "jade" ? "jade" : "stone";
+  </script>
+  <header class="site-header" id="siteHeader">
+    <a class="brand" href="index.html" aria-label="太璞，返回首页" title="返回首页">太璞</a>
+    <nav class="main-nav" aria-label="展馆导航">
+      <a href="#hero" class="back-to-hero">展厅</a>
+      <a href="#spotlight">系列</a>
+      <a href="#mall">单品</a>
+      <a href="#raw">原石</a>
+    </nav>
+    <div class="header-actions">
+      <button type="button" class="icon-btn" id="openSearchBtn" title="搜索藏品">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M20 20l-3.5-3.5"></path>
+        </svg>
+      </button>
+      <button type="button" class="icon-btn" id="openWishlistBtn" title="心仪藏品">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M12 20.4s-7-4.6-9.2-8.8C1.2 8.5 3.1 4.8 6.8 4.4c2.1-.2 4 .9 5.2 2.6 1.2-1.7 3.1-2.8 5.2-2.6 3.7.4 5.6 4.1 4 7.2-2.2 4.2-9.2 8.8-9.2 8.8z"></path>
+        </svg>
+        <span class="action-badge" id="wishlistBadge">0</span>
+      </button>
+      <button type="button" class="icon-btn" id="openOrdersBtn" title="我的藏单">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <rect x="4" y="4" width="16" height="17" rx="2"></rect>
+          <path d="M8 9h8M8 13h8M8 17h5"></path>
+        </svg>
+        <span class="action-badge" id="ordersBadge">0</span>
+      </button>
+      <button type="button" class="icon-btn" title="我的咨询" aria-label="我的咨询" id="openInquiriesBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+          <path d="M21 11.5a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1.3-5a9.1 9.1 0 1 1 16.7-4.5Z"/>
+          <path d="M7.6 10h8.8m-8.8 4H13"/>
+        </svg>
+        <span class="action-badge" id="inquiriesBadge" data-count="0">0</span>
+      </button>
+    </div>
+    <a class="gallery-edge" id="galleryEdge" href="gallery.html?hall=jade">
+      <span class="edge-preview" aria-hidden="true">
+        <img class="edge-picture" alt="" fetchpriority="low" />
+      </span>
+      <span class="edge-hint" aria-hidden="true">
+        <span class="edge-label"></span>
+        <!-- Lucide ChevronRight · assets/lucide-LICENSE.txt -->
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m9 18 6-6-6-6" />
+        </svg>
+      </span>
+    </a>
+  </header>
+
+  <main>
+    <section id="hero" class="hero-section" aria-label="展厅">
+      <div id="workScenes" class="work-scenes" aria-hidden="true"></div>
+      <h1 class="visually-hidden" id="hallTitle"></h1>
+      <div class="work-controls">
+        <div class="work-index" id="workIndex" role="group" aria-label="藏品特写"></div>
+        <button type="button" class="work-caption" id="workCaption">查看详情</button>
+      </div>
+    </section>
+
+    <section id="spotlight" class="spotlight-section" aria-labelledby="spotlightTitle">
+      <div class="spotlight-media" id="spotlightVisual">
+        <img id="spotlightImg" class="spotlight-img" alt="" />
+      </div>
+      <div class="spotlight-body">
+        <div class="series-switch" id="seriesSwitch" role="group" aria-label="切换系列">
+          <button type="button" id="prevSeries" aria-label="上一个系列"><svg viewBox="0 0 30 18" aria-hidden="true"><path d="M29 9H2m8-8-8 8 8 8"/></svg></button>
+          <span id="seriesIndex"></span>
+          <button type="button" id="nextSeries" aria-label="下一个系列"><svg viewBox="0 0 30 18" aria-hidden="true"><path d="M1 9h27M20 1l8 8-8 8"/></svg></button>
+        </div>
+        <h2 class="spotlight-title" id="spotlightTitle" aria-live="polite"></h2>
+        <div class="spotlight-meta" id="spotlightMeta"></div>
+        <p class="spotlight-story" id="spotlightStory"></p>
+        <div class="series-pieces" id="seriesPieces" role="group" aria-label="系列作品"></div>
+        <div class="spotlight-footer">
+          <strong class="price-value" id="spotlightPrice"></strong>
+          <button type="button" class="btn btn-primary" id="spotlightInspectBtn">查看详情</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="mall" class="mall-section" aria-labelledby="catalogTitle">
+      <div class="container">
+        <h2 class="section-title" id="catalogTitle">单品</h2>
+        <div class="mall-toolbar">
+          <div class="category-pills" id="categoryPills"></div>
+
+          <div class="toolbar-right">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="M20 20l-3.5-3.5"></path>
+              </svg>
+              <input
+                type="search"
+                id="mallSearchInput"
+                placeholder="名称、产地或编号"
+                aria-label="搜索本馆单品"
+              />
+            </div>
+
+            <select id="priceFilterSelect" class="luxury-select" aria-label="价位筛选">
+              <option value="all">全部价位</option>
+              <option value="under100k">10万以内</option>
+              <option value="100k-300k">10万 - 30万</option>
+              <option value="over300k">30万以上</option>
+            </select>
+
+            <select id="mallSortSelect" class="luxury-select" aria-label="排序方式">
+              <option value="featured">精选排序</option>
+              <option value="price-desc">价格由高到低</option>
+              <option value="price-asc">价格由低到高</option>
+              <option value="unique">孤品优先</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="mall-result-bar" id="mallResultCount" role="status"></div>
+        <div class="product-grid" id="productGrid"></div>
+        <button type="button" class="catalog-more" id="catalogMore" aria-controls="productGrid" hidden>加载更多</button>
+      </div>
+    </section>
+
+    <section id="raw" class="raw-section" aria-labelledby="rawTitle">
+      <div class="container">
+        <h2 class="section-title" id="rawTitle">原石</h2>
+        <div class="raw-grid" id="rawGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Quick Search Overlay -->
+  <div class="modal-backdrop" id="searchModal" hidden>
+    <div class="modal-dialog modal-search" role="dialog" aria-modal="true" aria-label="搜索藏品">
+      <div class="modal-header">
+        <h3>搜索藏品</h3>
+        <button type="button" class="modal-close" data-close-modal="searchModal" aria-label="关闭">✕</button>
+      </div>
+      <div class="search-modal-input-wrap">
+        <input
+          type="search"
+          id="globalSearchInput"
+          placeholder="名称、产地或编号" aria-label="搜索全部藏品"
+          autocomplete="off"
+        />
+      </div>
+      <div class="search-quick-tags">
+        <button type="button" class="quick-tag" data-quick-search="灵璧">灵璧石</button>
+        <button type="button" class="quick-tag" data-quick-search="帝王绿">帝王绿</button>
+        <button type="button" class="quick-tag" data-quick-search="戈壁">戈壁玛瑙</button>
+        <button type="button" class="quick-tag" data-quick-search="冰种">老坑冰种</button>
+      </div>
+      <div class="search-results-list" id="globalSearchResults"></div>
+    </div>
+  </div>
+
+  <!-- Product Detail Modal -->
+  <div class="modal-backdrop" id="productModal" hidden>
+    <div class="modal-dialog modal-product" role="dialog" aria-modal="true" aria-label="藏品详览">
+      <button type="button" class="modal-close floating-close" data-close-modal="productModal" aria-label="关闭">✕</button>
+      <div class="product-modal-body" id="productModalBody"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="contactModal" hidden>
+    <div class="modal-dialog contact-dialog" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+      <div class="modal-header">
+        <h3 id="contactTitle">联系客服</h3>
+        <button type="button" class="modal-close" data-close-modal="contactModal" aria-label="关闭">✕</button>
+      </div>
+      <div id="contactContext"></div>
+      <form id="contactForm" class="consult-form">
+        <label>您的昵称<input name="nickname" placeholder="如何称呼您" maxlength="24" required /></label>
+        <label>联系方式<input name="contact" placeholder="手机号或微信号" maxlength="50" minlength="3" required /></label>
+        <label>咨询内容<textarea name="message" rows="3" maxlength="500" placeholder="想了解哪些细节？" required></textarea></label>
+        <p class="small-note">本地演示，请使用虚构信息。回复可在「我的咨询」中查看。</p>
+        <button type="submit" class="btn btn-primary">提交咨询</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="drawer-backdrop" id="inquiriesDrawer" hidden>
+    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-label="我的咨询">
+      <div class="drawer-header">
+        <h3>我的咨询</h3>
+        <button type="button" class="modal-close" data-close-drawer="inquiriesDrawer" aria-label="关闭">✕</button>
+      </div>
+      <div class="drawer-body" id="inquiriesBody"></div>
+    </aside>
+  </div>
+
+  <!-- Slide-over Drawer: Wishlist -->
+  <div class="drawer-backdrop" id="wishlistDrawer" hidden>
+    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-label="心仪珍藏">
+      <div class="drawer-header">
+        <div>
+          <h3>心仪珍藏</h3>
+        </div>
+        <button type="button" class="modal-close" data-close-drawer="wishlistDrawer" aria-label="关闭">✕</button>
+      </div>
+      <div class="drawer-body" id="wishlistDrawerBody"></div>
+    </aside>
+  </div>
+
+  <!-- Slide-over Drawer: Collector Orders -->
+  <div class="drawer-backdrop" id="ordersDrawer" hidden>
+    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-label="我的藏单">
+      <div class="drawer-header">
+        <div>
+          <h3>我的藏单</h3>
+          <span class="drawer-sub">模拟订单</span>
+        </div>
+        <button type="button" class="modal-close" data-close-drawer="ordersDrawer" aria-label="关闭">✕</button>
+      </div>
+      <div class="drawer-body" id="ordersDrawerBody"></div>
+    </aside>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

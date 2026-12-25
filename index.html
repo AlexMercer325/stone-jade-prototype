@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>太璞 · 奇石与翡翠</title>
+  <meta name="description" content="太璞奇石馆与翡翠馆" />
+  <link rel="preload" href="assets/fonts/NotoSerifSC-display.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="css/entrance.css" />
+</head>
+<body>
+  <main class="entrance" aria-label="太璞展馆">
+    <a class="hall hall-stone" href="gallery.html?hall=stone" aria-label="进入奇石馆">
+      <picture>
+        <source media="(max-aspect-ratio: 3/2)" srcset="assets/images/entrance-stone-tall.webp" />
+        <img class="hall-image" src="assets/images/entrance-stone.webp" alt="" fetchpriority="high" />
+      </picture>
+      <span class="hall-name">奇石</span>
+      <span class="hall-enter">进入展馆</span>
+    </a>
+    <a class="hall hall-jade" href="gallery.html?hall=jade" aria-label="进入翡翠馆">
+      <picture>
+        <source media="(max-aspect-ratio: 3/2)" srcset="assets/images/entrance-jade-tall.webp" />
+        <img class="hall-image" src="assets/images/entrance-jade.webp" alt="" fetchpriority="high" />
+      </picture>
+      <span class="hall-name">翡翠</span>
+      <span class="hall-enter">进入展馆</span>
+    </a>
+  </main>
+</body>
+</html>

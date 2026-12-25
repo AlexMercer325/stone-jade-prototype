@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>太璞 · 展馆管理</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <aside id="sidebar">
+    <a class="logo" href="#home" aria-label="太璞，返回工作台">太璞<small>展馆管理</small></a>
+    <nav id="navigation" aria-label="后台导航"></nav>
+    <div class="mountains" aria-hidden="true"></div>
+    <div class="local"><i></i>本地演示</div>
+  </aside>
+  <div id="workspace">
+    <header class="topbar">
+      <button class="mobile menu" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="sidebar"></button>
+      <div class="halls" role="group" aria-label="展馆范围"></div>
+      <a class="preview" href="index.html" target="_blank" rel="noopener">预览展馆</a>
+      <span class="avatar">管</span>
+    </header>
+    <main>
+      <header id="pageHead"></header>
+      <div id="content"></div>
+    </main>
+  </div>
+  <button id="shade" type="button" aria-label="关闭导航"></button>
+  <dialog id="editor" aria-labelledby="editorTitle">
+    <form id="editForm">
+      <div class="editor-top"><h2 id="editorTitle"></h2><button type="button" class="close" aria-label="关闭" data-close></button></div>
+      <div class="fields" id="fields"></div>
+      <div class="editor-foot">
+        <p id="formError" role="alert"></p>
+        <button type="button" class="danger" id="del" hidden>删除</button>
+        <button type="button" class="secondary" data-close>取消</button>
+        <button type="submit" class="primary" id="confirm">保存</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="notice" role="status" hidden></div>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

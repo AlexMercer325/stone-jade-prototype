@@ -1,0 +1,120 @@
+@font-face {
+  font-family: "太璞宋体";
+  src: url("../assets/fonts/NotoSerifSC-display.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+body {
+  margin: 0;
+  background: #240b09;
+}
+
+.entrance {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 300px;
+}
+
+.hall {
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hall-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 62%;
+  filter: brightness(.84);
+  transition: filter .55s ease, transform 1.2s cubic-bezier(.22,.65,.3,1);
+}
+
+.hall-jade .hall-image {
+  object-position: 50% 20%;
+}
+
+.hall-name, .hall-enter {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  text-indent: .18em;
+  letter-spacing: .18em;
+  text-shadow: 0 2px 14px rgb(24 4 0 / 38%);
+}
+
+.hall-name {
+  top: 72.8%;
+  font: 500 clamp(38px, min(4vw, 7.2dvh), 76px)/1.1 "太璞宋体", "Songti SC", SimSun, serif;
+}
+
+.hall-enter {
+  top: 88.8%;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: clamp(120px, 9vw, 152px);
+  height: clamp(44px, 6.83dvh, 60px);
+  font: 500 clamp(13px, .9vw, 16px)/1 "PingFang SC", "Microsoft YaHei", sans-serif;
+  border: 1px solid rgb(255 255 255 / 83%);
+  transition: background .3s;
+}
+
+.hall:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -5px;
+}
+
+.entrance:has(:focus-visible) .hall:not(:focus-visible) .hall-image {
+  filter: brightness(.36);
+}
+
+.hall:focus-visible .hall-image, .hall:active .hall-image {
+  filter: brightness(1);
+}
+
+@media (hover: hover) {
+  .entrance:not(:has(:focus-visible)) .hall:hover .hall-image {
+    filter: brightness(1);
+    transform: scale(1.026);
+  }
+  .entrance:not(:has(:focus-visible)):has(.hall:hover) .hall:not(:hover) .hall-image {
+    filter: brightness(.36);
+  }
+  .hall-enter:hover { background: rgb(255 255 255 / 13%); }
+}
+
+/* 竖版照片中，石峰与玉镯的视觉中心分别在图高的 46.5% 与 42.5%。 */
+@media (max-aspect-ratio: 3/2) {
+  .hall-image {
+    top: 42.5%;
+    height: max(110%, 282vw);
+    translate: 0 -46.5%;
+  }
+  .hall-jade .hall-image {
+    height: max(100%, 202vw);
+    translate: 0 -42.5%;
+  }
+}
+
+@media (max-width: 680px) {
+  .hall-name { font-size: clamp(29px, 8.6vw, 43px); }
+  .hall-enter { width: min(32vw, 132px); font-size: 13px; }
+}
+
+@media (max-height: 500px) {
+  .hall-name { font-size: 8dvh; }
+  .hall-enter { height: 36px; font-size: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hall-image, .hall-enter { transition: none; }
+}
